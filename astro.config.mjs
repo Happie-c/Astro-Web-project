@@ -7,7 +7,7 @@ import { defineConfig } from 'astro/config';
 import 'dotenv/config';
 
 export default defineConfig({
-  site: process.env.PUBLIC_SITE_URL || 'http://localhost:4321',
+  site: process.env.PUBLIC_SITE_URL || '',
   output: 'static',
   base: '/',
   integrations: [react(), sitemap()],
