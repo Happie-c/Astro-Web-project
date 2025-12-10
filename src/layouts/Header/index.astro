@@ -1,0 +1,55 @@
+---
+import { Button, Link, Navbar, PrismicImage } from '@/components';
+import { REGEX, ROUTER } from '@/constants';
+import { LayoutContainer } from '@/layouts';
+import type { HomepageDocumentDataBodyHeaderSlice, NavbarItem } from '@/types';
+import { getWebLinkUrl } from '@/utils';
+interface Props {
+  slice: HomepageDocumentDataBodyHeaderSlice;
+}
+
+const { slice } = Astro.props as Props;
+
+const { logo, cta_button_text, cta_button_link } = slice.primary;
+const navbarItems: NavbarItem[] = slice.items.map((item) => {
+  const href = getWebLinkUrl(item.nav_item_url) ?? '#';
+  const isExternal = REGEX.EXTERNAL_URL.test(href);
+
+  return {
+    label: item.nav_item_label ?? '',
+    href,
+    ariaLabel: item.nav_item_aria_label ?? 'Navigate to section',
+    isExternal,
+  };
+});
+---
+
+<header class="bg-sky-850 sticky top-0 z-50 w-full">
+  <LayoutContainer
+    className="flex items-center justify-between py-3.75 lg:py-6.25"
+  >
+    <h1 class="max-w-fit">
+      <Link target="_self" href={ROUTER.HOME} ariaLabel={logo?.alt}>
+        <PrismicImage image={logo} alt={logo?.alt} className="object-contain" />
+      </Link>
+    </h1>
+    <div class="relative flex flex-row items-center gap-8">
+      <Navbar
+        items={navbarItems}
+        ctaButton={{
+          text: cta_button_text,
+          href: getWebLinkUrl(cta_button_link) ?? '#',
+          ariaLabel: 'Log in to client portal',
+        }}
+        client:load
+      />
+      <Button
+        href={getWebLinkUrl(cta_button_link) ?? '#'}
+        aria-label="Log in to client portal"
+        className="hidden w-60.25 lg:block"
+      >
+        {cta_button_text}
+      </Button>
+    </div>
+  </LayoutContainer>
+</header>

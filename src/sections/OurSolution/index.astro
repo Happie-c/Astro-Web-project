@@ -1,0 +1,82 @@
+---
+import { RichTextStyled, SolutionCard } from '@/components';
+import { SOLUTION_BADGE } from '@/constants';
+import { SectionContainer } from '@/layouts';
+import type {
+  HomepageDocumentDataBodyOurSolutionsSlice,
+  HomepageDocumentDataBodyOurSolutionsSliceItem,
+} from '@/types';
+import { client } from '@/utils';
+import type { PrismicDocument } from '@prismicio/client';
+import type {
+  ContentRelationshipField,
+  FilledContentRelationshipField,
+} from '@prismicio/types';
+
+interface OurSolutionsProps {
+  slice: HomepageDocumentDataBodyOurSolutionsSlice;
+}
+
+const { slice } = Astro.props as OurSolutionsProps;
+
+// Type guard
+const isFilledRelationship = (
+  field:
+    | ContentRelationshipField
+    | FilledContentRelationshipField<string, string, unknown>,
+): field is FilledContentRelationshipField<string, string, unknown> =>
+  Boolean(field && 'id' in field && typeof field.id === 'string');
+
+// Fetch linked documents
+const linkedDocs: PrismicDocument[] = (
+  await Promise.all(
+    slice.items?.map(
+      async (item: HomepageDocumentDataBodyOurSolutionsSliceItem) => {
+        const ref = item.solution_ref;
+        if (!isFilledRelationship(ref)) return null;
+        try {
+          return await client.getByID(ref.id);
+        } catch {
+          return null;
+        }
+      },
+    ) ?? [],
+  )
+).filter(Boolean) as PrismicDocument[];
+
+const availableSolution = linkedDocs.filter(
+  (doc) => doc.data?.status === SOLUTION_BADGE.AVAILABLE,
+);
+const comingSoonSolution = linkedDocs.filter(
+  (doc) => doc.data?.status === SOLUTION_BADGE.COMING_SOON,
+);
+---
+
+<section id="our-solutions" class="bg-dark">
+  <SectionContainer className="py-16">
+    <div class="mb-12 text-center">
+      <RichTextStyled field={slice?.primary.section_title} />
+      <RichTextStyled
+        field={slice?.primary.section_description}
+        className="text-gray-subtle mt-6"
+      />
+    </div>
+    {
+      (availableSolution?.length > 0 || comingSoonSolution.length > 0) && (
+        <div class="flex flex-col gap-12">
+          {availableSolution?.length > 0 &&
+            availableSolution.map((solution) => (
+              <SolutionCard solution={solution} />
+            ))}
+          {comingSoonSolution.length > 0 && (
+            <div class="grid gap-8 2xl:grid-cols-2">
+              {comingSoonSolution.map((solution) => (
+                <SolutionCard solution={solution} className="2xl:pr-26" />
+              ))}
+            </div>
+          )}
+        </div>
+      )
+    }
+  </SectionContainer>
+</section>

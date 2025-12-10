@@ -1,0 +1,32 @@
+---
+import { RichTextStyled } from '@/components';
+import type { FeatureBlockData } from '@/types';
+import { cn } from '@/utils';
+
+export interface FeaturesProps {
+  feature: FeatureBlockData;
+  className?: string;
+}
+
+const { feature, className } = Astro.props as FeaturesProps;
+
+const {
+  feature_icon_image: icon,
+  feature_title: title,
+  feature_description: description,
+} = feature;
+---
+
+<div class={cn('border-secondary bg-secondary p-4', className)}>
+  <img
+    src={icon.url}
+    alt={icon.alt || 'Feature icon'}
+    width={icon.dimensions?.width}
+    height={icon.dimensions?.height}
+    loading="lazy"
+    class="h-9 w-9"
+    decoding="async"
+  />
+  <RichTextStyled field={title} className="my-5" />
+  <RichTextStyled field={description} className="text-gray-subtle" />
+</div>

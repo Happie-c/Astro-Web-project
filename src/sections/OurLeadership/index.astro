@@ -1,0 +1,38 @@
+---
+import { LeadershipCard, RichTextStyled } from '@/components';
+import { SectionContainer } from '@/layouts';
+
+import type {
+  HomepageDocumentDataBodyOurLeadershipTeamSlice,
+  HomepageDocumentDataBodyOurLeadershipTeamSliceItem,
+} from '@/types';
+interface OurLeadershipTeamProps {
+  slice: HomepageDocumentDataBodyOurLeadershipTeamSlice;
+}
+
+const { slice } = Astro.props as OurLeadershipTeamProps;
+---
+
+<section id="about-us" class="bg-secondary">
+  <SectionContainer className="py-16">
+    <div class="mb-15.75 text-center">
+      <RichTextStyled field={slice?.primary.title} />
+      <RichTextStyled
+        field={slice?.primary.subtitle}
+        className="text-gray-subtle mt-4"
+        paragraphSize="sm"
+      />
+    </div>
+    <div>
+      <div class="grid w-full grid-cols-1 items-start gap-8 md:grid-cols-3">
+        {
+          slice?.items?.map(
+            (member: HomepageDocumentDataBodyOurLeadershipTeamSliceItem) => (
+              <LeadershipCard member={member} />
+            ),
+          )
+        }
+      </div>
+    </div>
+  </SectionContainer>
+</section>

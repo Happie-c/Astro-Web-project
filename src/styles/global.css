@@ -1,0 +1,109 @@
+@import 'tailwindcss';
+
+@theme {
+  --color-primary: #0a2538;
+  --color-secondary: #071e30;
+  --color-tertiary: #0c2c45;
+  --color-navy: #0c2a47;
+  --color-dark: #051521;
+
+  --color-gray: #f5f5f5;
+  --color-gray-150: #e6edf3f3;
+  --color-gray-soft: #b0c4d4;
+  --color-gray-subtle: #a7b6c2;
+
+  --color-sky-450: #4cafea;
+  --color-sky-650: #2f64b2;
+  --color-sky-750: #2257a5;
+  --color-sky-850: #163b66;
+
+  /* Border colors */
+  --color-stroke: #203e56;
+
+  /* Font family */
+  --font-primary: MonaSans, 'sans-serif';
+  --font-secondary: Inter, 'sans-serif';
+
+  /* Radius */
+  --radius-base: 1.25rem;
+
+  /* Breakpoint */
+  --breakpoint-2xl: 90rem;
+
+  /* Spacing scale (width/height/padding/margin) */
+  --spacing-3.75: 0.9375rem; /* 15px */
+  --spacing-6.25: 1.5625rem; /* 25px */
+  --spacing-7.25: 1.84375rem; /* 29.5px */
+  --spacing-7.5: 1.875rem; /* 30px */
+  --spacing-8.5: 2.2281rem; /* 35.65px */
+  --spacing-13: 3.125rem; /* 50px */
+  --spacing-15.75: 3.9375rem; /* 63px */
+  --spacing-26: 6.5rem; /* 104px */
+  --spacing-42.5: 10.625rem; /* 170px */
+  --spacing-50: 12.5rem; /* 200px */
+  --spacing-60.25: 14.9375rem; /* 239px */
+  --spacing-67.5: 16.875rem; /* 270px */
+  --spacing-81: 20.4375rem; /* 327px */
+  --spacing-148: 37rem; /* 592px */
+  --spacing-180: 45rem; /* 720px */
+  --spacing-193: 48.1875rem; /* 771px */
+  --spacing-220: 56.25rem; /* 900px */
+  --spacing-225: 58rem; /* 928px */
+  --spacing-250: 67.5rem; /* 1080px */
+
+  /* Heading size */
+  --text-heading-base: 1.75rem /* 28px */;
+
+  /* Letter spacing */
+  --tracking-base: -0.02em;
+
+  /* Transition timing */
+  --ease-accordion: cubic-bezier(0.87, 0, 0.13, 1);
+
+  /* Ring widths */
+  --ring-3: 3px;
+
+  /* Shadow */
+  --shadow-base: 0px 1px 2px 0px rgba(16, 24, 40, 0.04);
+  --shadow-2md: 0px 4px 4px 0px rgba(12, 44, 69, 0.25);
+}
+
+/* MonaSans: 400 Regular, 700 Bold */
+@font-face {
+  font-family: 'MonaSans';
+  src: url('/fonts/MonaSans-Regular.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'MonaSans';
+  src: url('/fonts/MonaSans-Bold.woff2') format('woff2');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* Inter: 600 SemiBold */
+@font-face {
+  font-family: 'Inter';
+  src: url('/fonts/Inter-SemiBold.woff2') format('woff2');
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-primary);
+    scroll-behavior: smooth;
+  }
+
+  html,
+  body {
+    margin: 0;
+    width: 100%;
+    min-height: 100vh;
+  }
+}

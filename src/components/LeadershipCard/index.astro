@@ -1,0 +1,51 @@
+---
+import { Link, PrismicImage, RichTextStyled } from '@/components';
+import { cn, getWebLinkUrl } from '@/utils';
+
+import type { HomepageDocumentDataBodyOurLeadershipTeamSliceItem } from '@/types';
+import type { ImageMetadata } from 'astro';
+
+export interface LeadershipCardProps {
+  member: HomepageDocumentDataBodyOurLeadershipTeamSliceItem;
+  className?: string;
+  fallbackImage?: ImageMetadata;
+}
+
+const { member, className, fallbackImage } = Astro.props as LeadershipCardProps;
+const { name, job, description, avatar, social_url, social_icon } = member;
+---
+
+<div
+  class={cn(
+    'flex flex-col text-white text-center justify-start items-center w-full',
+    className,
+  )}
+>
+  <PrismicImage
+    image={avatar}
+    alt={`${name} avatar`}
+    fallbackImage={fallbackImage}
+    className="mb-8 flex justify-center"
+    innerClass="rounded-md"
+  />
+  <RichTextStyled
+    field={name}
+    paragraphSize="lg"
+    className="text-gray tracking-base font-bold"
+  />
+  <RichTextStyled field={job} paragraphSize="sm" className="text-gray" />
+  <RichTextStyled
+    field={description}
+    paragraphSize="sm"
+    className="text-gray-subtle my-4 w-full flex-grow"
+  />
+  <Link href={getWebLinkUrl(social_url)} ariaLabel={`${name} Social`}>
+    <img
+      src={social_icon?.url}
+      alt={`${name} social icon`}
+      width={social_icon?.dimensions?.width}
+      height={social_icon?.dimensions?.height}
+      class="h-5 w-5"
+    />
+  </Link>
+</div>

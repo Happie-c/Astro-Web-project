@@ -1,0 +1,21 @@
+---
+import { cn } from '@/utils';
+
+interface ParagraphProps {
+  size?: 'xs' | 'sm' | 'md' | 'lg';
+  className?: string;
+}
+
+const { size = 'md', className } = Astro.props as ParagraphProps;
+
+const sizeClasses = {
+  xs: 'text-xs leading-3 md:text-sm md:leading-6' /* font-size: 12px, line-height: 12px, md:font-size: 14px, md:line-height: 24px */,
+  sm: 'text-sm leading-6' /* font-size: 14px, line-height: 24px */,
+  md: 'text-lg leading-6' /* font-size: 18px, line-height: 24px */,
+  lg: 'text-xl leading-7' /* font-size: 20px, line-height: 28px */,
+};
+
+const computedClass = cn(sizeClasses[size], className);
+---
+
+<p class={computedClass}><slot /></p>

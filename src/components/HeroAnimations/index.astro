@@ -1,0 +1,36 @@
+---
+import Animations from './Animations';
+---
+
+<div
+  id="hero-wrapper"
+  data-loaded="false"
+  class="bg-primary relative h-250 md:h-193 2xl:h-220"
+>
+  {/* Placeholder Image */}
+  <picture>
+    <source
+      media="(min-width: 1440px)"
+      srcset="/images/hero-placeholder-desktop.webp"
+    />
+    <source
+      media="(min-width: 768px)"
+      srcset="/images/hero-placeholder-tablet.webp"
+    />
+    <source
+      media="(max-width: 767px)"
+      srcset="/images/hero-placeholder-mobile.webp"
+    />
+
+    <img
+      src="/images/hero-placeholder-desktop.webp"
+      alt="Hero background"
+      class="pointer-events-none absolute inset-0 z-0 size-full object-cover"
+      fetchpriority="high"
+      loading="eager"
+    />
+  </picture>
+
+  {/* Lottie animation */}
+  <Animations client:visible />
+</div>

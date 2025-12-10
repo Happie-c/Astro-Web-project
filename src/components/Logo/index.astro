@@ -1,0 +1,31 @@
+---
+import { Icons } from '@/components';
+import { ROUTER } from '@/constants';
+import { cn } from '@/utils';
+
+interface Props {
+  variant?: 'primary' | 'secondary';
+  alt?: string;
+  className?: string;
+  innerClass?: string;
+}
+
+const {
+  variant = 'primary',
+  alt = 'Munimatrix Logo',
+  className,
+  innerClass,
+} = Astro.props;
+
+const getLogoClasses = (variant: 'primary' | 'secondary') => {
+  return variant === 'primary' ? '2xl:w-67.5 2xl:h-13' : 'md:w-50 md:h-8.5';
+};
+---
+
+<a href={ROUTER.HOME} aria-label={alt} class={cn(className)}>
+  <Icons.Logo
+    className={cn('h-7.5 w-42.5', getLogoClasses(variant), innerClass)}
+    role="img"
+    aria-label={alt}
+  />
+</a>

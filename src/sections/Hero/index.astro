@@ -1,0 +1,32 @@
+---
+import './index.css';
+
+import { HeroAnimations, RichTextStyled } from '@/components';
+import type { HomepageDocumentDataBodyHeroSlice } from '@/types';
+interface Props {
+  slice: HomepageDocumentDataBodyHeroSlice;
+}
+
+const { slice } = Astro.props as Props;
+---
+
+<section class="relative">
+  <HeroAnimations />
+  <div
+    class="absolute inset-x-4 bottom-10 text-center 2xl:inset-x-8 2xl:bottom-16"
+  >
+    <RichTextStyled
+      field={slice?.primary.title}
+      className="fade-up fade-up-heading mx-auto max-w-81 drop-shadow-lg md:max-w-none"
+    />
+    <div
+      class="fade-up fade-up-paragraph mx-auto mt-6 max-w-81 text-center drop-shadow-lg md:max-w-180 2xl:max-w-148"
+    >
+      <RichTextStyled
+        field={slice?.primary.sub_title}
+        paragraphSize="lg"
+        className="text-white"
+      />
+    </div>
+  </div>
+</section>

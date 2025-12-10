@@ -1,0 +1,3 @@
+C:\Users\Administrator\AppData\Roaming\npm\serve.cmd
+C:\_Site\casino-node\GamblingFront
+-s dist -l 5005

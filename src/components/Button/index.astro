@@ -1,0 +1,30 @@
+---
+import { Link } from '@/components';
+import { cn } from '@/utils';
+
+export interface ButtonLinkProps {
+  href: string;
+  ariaLabel: string;
+  className?: string;
+  target?: '_self' | '_blank' | '_parent' | '_top';
+}
+
+const {
+  href,
+  className,
+  ariaLabel,
+  target = '_blank',
+} = Astro.props as ButtonLinkProps;
+---
+
+<Link
+  href={href}
+  ariaLabel={ariaLabel}
+  target={target}
+  className={cn(
+    'tracking-base shadow-base bg-sky-750 hover:bg-sky-650 focus:ring-sky-650 flex cursor-pointer items-center rounded-lg px-7.25 py-3.75 text-center text-xl leading-5 font-bold text-white focus:ring-1 focus:outline-none',
+    className,
+  )}
+>
+  <slot />
+</Link>

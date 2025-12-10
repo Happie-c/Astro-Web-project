@@ -1,0 +1,122 @@
+---
+import { Footer, Header } from '@/layouts';
+import '@/styles/global.css';
+import { LayoutSliceType } from '@/types';
+import { getWebLinkUrl } from '@/utils/';
+
+import type {
+  HomepageDocumentDataBodyFooterSlice,
+  HomepageDocumentDataBodyHeaderSlice,
+  HomepageDocumentDataBodySeoMetadataSlice,
+} from '@/types';
+import type { Content } from '@prismicio/client';
+
+interface Props {
+  slices: Content.HomepageDocument['data']['body'];
+  title?: string;
+  description?: string;
+}
+
+const {
+  slices,
+  title = 'Access the Full Scope of all County & Local Government Activity in One Platform',
+  description = 'Our mission is to help governments of all sizes make smarter, faster, and more confident data-driven decisions.',
+} = Astro.props as Props;
+
+// Extract slices once
+const seoSlice = slices.find(
+  (s) => s?.slice_type === LayoutSliceType.SeoMetadata,
+) as HomepageDocumentDataBodySeoMetadataSlice;
+const headerSlice = slices.find(
+  (s) => s?.slice_type === LayoutSliceType.Header,
+) as HomepageDocumentDataBodyHeaderSlice;
+const footerSlice = slices.find(
+  (s) => s?.slice_type === LayoutSliceType.Footer,
+) as HomepageDocumentDataBodyFooterSlice;
+
+const {
+  page_title: pageTitle = title,
+  meta_description: metaDescription = description,
+  og_title: ogTitle = title,
+  og_description: ogDescription = description,
+  og_image,
+  twitter_title: twitterTitle = title,
+  twitter_description: twitterDescription = description,
+  twitter_image,
+  canonical_url,
+  keywords,
+  favicon,
+} = seoSlice?.primary || {};
+
+const ogImage = og_image?.url;
+const twitterImage = twitter_image?.url;
+const canonicalUrl = getWebLinkUrl(canonical_url);
+const faviconUrl = favicon?.url || '/favicon.svg';
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>{pageTitle}</title>
+
+    <!-- Basic SEO -->
+    <meta name="description" content={metaDescription} />
+    {keywords && <meta name="keywords" content={keywords} />}
+    <meta name="robots" content="index, follow" />
+    <link
+      rel="canonical"
+      href={canonicalUrl ||
+        new URL(
+          Astro.url.pathname.replace(/index\.html$/, '').replace(/\/?$/, '/'),
+          Astro.site,
+        ).href}
+    />
+    <link rel="sitemap" href={`${Astro.site}sitemap.xml`} />
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={ogTitle} />
+    <meta property="og:description" content={ogDescription} />
+    {ogImage && <meta property="og:image" content={ogImage} />}
+    {canonicalUrl && <meta property="og:url" content={canonicalUrl} />}
+    <meta property="og:site_name" content="Munimatrix" />
+
+    <!-- Twitter -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={twitterTitle} />
+    <meta name="twitter:description" content={twitterDescription} />
+    {twitterImage && <meta name="twitter:image" content={twitterImage} />}
+
+    <!-- Icon -->
+    <link rel="icon" type="image/svg+xml" href={faviconUrl} />
+
+    <!-- Preload hero images (critical for LCP) -->
+    <link
+      rel="preload"
+      as="image"
+      href="/images/hero-placeholder-mobile.webp"
+      imagesrcset="/images/hero-placeholder-mobile.webp 400w, /images/hero-placeholder-tablet.webp 800w, /images/hero-placeholder-desktop.webp 1200w"
+      imagesizes="100vw"
+    />
+
+    <!-- Preload Lottie animation if shown immediately -->
+    <link
+      rel="preload"
+      as="fetch"
+      href="/animations/hero-mobile.json"
+      type="application/json"
+      crossorigin
+    />
+  </head>
+
+  <body>
+    {headerSlice && <Header slice={headerSlice} />}
+    <main class="min-h-screen">
+      <slot />
+    </main>
+    {footerSlice && <Footer slice={footerSlice} />}
+  </body>
+</html>

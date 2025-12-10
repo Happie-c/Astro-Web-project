@@ -1,0 +1,58 @@
+---
+import { FeatureBlock, RichTextStyled } from '@/components/';
+import { SOLUTION_BADGE } from '@/constants';
+import type { SolutionData } from '@/types';
+import { cn, richTextToStrings } from '@/utils';
+
+interface SolutionPanelProps {
+  solution: SolutionData;
+  className?: string;
+}
+
+const { solution, className } = Astro.props as SolutionPanelProps;
+
+const { title, description, status, features } = solution.data; // destructure from solution.data
+
+// Determine badge text and style
+const badgeText =
+  status === SOLUTION_BADGE.AVAILABLE
+    ? SOLUTION_BADGE.AVAILABLE
+    : SOLUTION_BADGE.COMING_SOON;
+
+const badgeClass =
+  status === SOLUTION_BADGE.AVAILABLE
+    ? 'rounded-md bg-sky-750 px-3 py-1 text-xs leading-6 text-white font-bold'
+    : 'font-secondary font-semibold text-sky-450 text-sm leading-5';
+---
+
+<div
+  class={cn(
+    status === SOLUTION_BADGE.AVAILABLE
+      ? 'rounded-base ring-3 ring-stroke px-4 py-8 2xl:p-8'
+      : '',
+    className,
+  )}
+>
+  <span class={badgeClass}>{badgeText}</span>
+
+  <RichTextStyled field={title} className="mt-4" />
+
+  <RichTextStyled field={description} className="text-gray-subtle mt-4" />
+
+  <!-- Features (only for AVAILABLE solutions) -->
+  {
+    status === SOLUTION_BADGE.AVAILABLE && features?.length > 0 && (
+      <div class="mt-8 grid gap-6 md:grid-cols-2 2xl:grid-cols-4">
+        {features.map((feature) => (
+          <FeatureBlock
+            feature={feature}
+            key={
+              richTextToStrings(feature.feature_title)[0] ||
+              feature.feature_icon_image?.url
+            }
+          />
+        ))}
+      </div>
+    )
+  }
+</div>

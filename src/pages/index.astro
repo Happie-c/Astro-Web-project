@@ -1,0 +1,45 @@
+---
+import { CookieConsent } from '@/components';
+import { MainLayout } from '@/layouts';
+import {
+  ContactUs,
+  Hero,
+  OurLeadership,
+  OurSolution,
+  WhatWeDo,
+} from '@/sections';
+import { client } from '@/utils';
+import type { AstroComponentFactory } from 'astro/runtime/server/index.js';
+
+// Map slice types to components for cleaner rendering
+const sliceComponents: Record<string, AstroComponentFactory> = {
+  hero: Hero,
+  what_we_do: WhatWeDo,
+  our_solutions: OurSolution,
+  our_leadership_team: OurLeadership,
+};
+
+let doc;
+let slices;
+
+try {
+  doc = await client.getSingle('homepage');
+  slices = doc?.data?.body;
+} catch (e) {
+  return Astro.redirect('/404');
+}
+---
+
+<MainLayout {slices}>
+  <>
+    {
+      slices?.map((slice: { slice_type: string }, index: number) => {
+        const Component = sliceComponents[slice.slice_type];
+        if (!Component) return null;
+        return <Component key={index} slice={slice} />;
+      })
+    }
+  </>
+  <ContactUs />
+  <CookieConsent client:load />
+</MainLayout>

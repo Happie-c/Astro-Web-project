@@ -1,0 +1,10 @@
+---
+import { ContactUsForm } from '@/components';
+import SectionContainer from '@/layouts/SectionContainer/index.astro';
+---
+
+<section id="contact-us" class="bg-primary h-auto">
+  <SectionContainer className="py-16">
+    <ContactUsForm client:visible />
+  </SectionContainer>
+</section>

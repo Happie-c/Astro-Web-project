@@ -1,0 +1,5 @@
+export { default as Footer } from './Footer/index.astro';
+export { default as Header } from './Header/index.astro';
+export { default as LayoutContainer } from './LayoutContainer/index.astro';
+export { default as MainLayout } from './MainLayout/index.astro';
+export { default as SectionContainer } from './SectionContainer/index.astro';
